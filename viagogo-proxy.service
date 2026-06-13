@@ -1,0 +1,20 @@
+[Unit]
+Description=Viagogo Reverse Proxy
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/viagogo-proxy
+ExecStart=/opt/viagogo-proxy/venv/bin/python main.py
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=viagogo-proxy
+Environment=MY_DOMAIN=your-domain.com
+
+[Install]
+WantedBy=multi-user.target
